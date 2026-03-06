@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Savings Planner - Customized</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        input,
+        select,
+        button {
+            padding: 10px;
+            margin: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: right;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Abroad Studies Savings Planner</h1>
+    <p>Track your personal Master's tuition + living costs</p>
+
+    <label>Monthly Savings (INR):
+        <input type="number" id="monthly" value="50000" min="0">
+    </label>
+
+    <label>Current Savings (INR):
+        <input type="number" id="current" value="0" min="0">
+    </label>
+
+    <label>Your Goal Country:
+        <select id="country">
+            <option value="17410000">🇺🇸 US (₹174 Lakhs)</option>
+            <option value="11020000">🇬🇧 UK (₹110 Lakhs)</option>
+            <option value="2770000" selected>🇩🇪 Germany (₹28 Lakhs)</option>
+            <option value="8090000">🇮🇪 Ireland (₹81 Lakhs)</option>
+            <!-- Add your custom goals here -->
+            <!-- <option value="15000000">US w/ Scholarship (₹150L)</option> -->
+        </select>
+    </label>
+
+    <button onclick="calculate()">Calculate Months Until Goal</button>
+
+    <table id="result">
+        <thead>
+            <tr>
+                <th>Total Goal</th>
+                <th>Remaining</th>
+                <th>Months Left</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="3" style="text-align:center;">Enter values and click Calculate</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function calculate() {
+            const monthly = parseFloat(document.getElementById('monthly').value) || 0;
+            const current = parseFloat(document.getElementById('current').value) || 0;
+            const total = parseFloat(document.getElementById('country').value) || 0;
+
+            if (monthly <= 0) {
+                alert("Please enter monthly savings > 0");
+                return;
+            }
+
+            const remaining = Math.max(0, total - current);
+            const months = Math.ceil(remaining / monthly);
+
+            // Format numbers nicely
+            const formatLakhs = (amt) => (amt / 100000).toFixed(1) + 'L';
+
+            document.querySelector('#result tbody').innerHTML = `
+                <tr>
+                    <td>${formatLakhs(total)}</td>
+                    <td>${formatLakhs(remaining)}</td>
+                    <td>${months} months</td>
+                </tr>
+            `;
+        }
+
+        // Auto-calculate on load and input change
+        calculate();
+        document.getElementById('monthly').addEventListener('input', calculate);
+        document.getElementById('current').addEventListener('input', calculate);
+        document.getElementById('country').addEventListener('change', calculate);
+    </script>
+</body>
+
+</html>
+
